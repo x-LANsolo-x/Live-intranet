@@ -1,0 +1,493 @@
+/* General Page Setup */
+.userConfigInterface {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  padding: 1.5rem;
+  background-color: #ffffff;
+  min-height: 100vh;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 4rem;
+}
+
+/* Header */
+.header {
+  background-color: #f8f9fa; /* Lighter gray */
+  color: #343a40; /* Darker text */
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  border-radius: 6px; /* Softer radius */
+  margin-bottom: 2rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+}
+
+.header h3 {
+  margin: 0;
+  font-size: 1.75rem; /* Slightly smaller */
+  font-weight: 500; /* Medium weight */
+}
+
+/* Option Cards */
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.optionCard {
+  background-color: #ffffff;
+  border: 1px solid #dee2e6; /* Standard border */
+  border-radius: 6px;
+  padding: 5px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out,
+    border-color 0.2s ease-out;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03); /* Very subtle shadow */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.optionCard:hover,
+.optionCard:focus {
+  transform: translateY(-4px); /* Slightly more lift */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07); /* Softer hover shadow */
+  border-color: #adb5bd; /* Darker border on hover */
+  outline: none;
+}
+
+.activeCard {
+  background-color: #e9ecef; /* Light gray for active */
+  border-color: #adb5bd; /* Match hover border */
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.08); /* Slightly more pronounced shadow for active */
+}
+
+.cardIcon {
+  font-size: 2.3rem;
+  margin-bottom: 0.75rem;
+  color: #495057; /* Standard icon color */
+  display: none;
+}
+
+.optionCard h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #212529; /* Standard text color */
+  font-weight: 500;
+}
+
+/* Main Content Layout (Form & Table) */
+.contentContainer {
+  display: grid;
+  grid-template-columns: 1fr; /* Single column by default */
+  gap: 2rem;
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .contentContainer {
+    grid-template-columns: minmax(380px, 1.2fr) 2fr; /* Form takes up to 1.2fr, table takes 2fr */
+  }
+}
+
+/* Form and Table Containers */
+.formContainer,
+.tableContainerWrapper {
+  background-color: #ffffff;
+  border: 1px solid #e9ecef; /* Lighter border */
+  border-radius: 6px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04); /* Subtle shadow */
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.formTitle,
+.tableTitle {
+  color: #212529;
+  margin-top: 0;
+  margin-bottom: 1.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #dee2e6; /* Standard border */
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+/* Form Specifics */
+.configForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.userFormGrid {
+  display: grid;
+  grid-template-columns: 1fr; /* Single column for small screens */
+  gap: 1.1rem;
+}
+
+@media (min-width: 600px) {
+  .userFormGrid {
+    grid-template-columns: 1fr 1fr; /* Two columns for medium screens and up */
+  }
+}
+
+.formRow {
+  /* For session form */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+
+.textInput,
+.selectInput {
+  /* Base style for custom select and text input */
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #ced4da; /* Bootstrap-like border */
+  border-radius: 4px; /* Bootstrap-like radius */
+  font-size: 0.9rem;
+  line-height: 1.5;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  background-color: #fff;
+  color: #495057; /* Bootstrap-like text color */
+  box-sizing: border-box;
+}
+
+.selectInputAnt .ant-select-selector {
+  /* AntD Select specific overrides */
+  border-radius: 4px !important;
+  border-color: #ced4da !important;
+  font-size: 0.9rem !important;
+  height: auto !important;
+  padding: 0.3rem 0.85rem !important; /* Align with textInput */
+  line-height: 1.5 !important;
+}
+.selectInputAnt .ant-select-selection-placeholder {
+  color: #6c757d !important;
+  font-size: 0.9rem !important;
+  line-height: 1.5 !important; /* Ensure placeholder aligns */
+}
+.selectInputAnt.ant-select-focused .ant-select-selector,
+.selectInputAnt .ant-select-selector:hover {
+  border-color: #80bdff !important; /* Bootstrap focus color */
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
+}
+
+.textInput:focus,
+.selectInput:focus {
+  /* Focus for custom select/input */
+  border-color: #80bdff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  outline: none;
+}
+
+.formActions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  justify-content: flex-end; /* Align buttons to the right */
+}
+
+/* Buttons (General) */
+.actionButton,
+.submitButton,
+.cancelButton,
+.cordButton,
+.paginationButton {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.5;
+  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out,
+    color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  text-align: center;
+  white-space: nowrap;
+}
+.actionButton:focus,
+.submitButton:focus,
+.cancelButton:focus,
+.cordButton:focus,
+.paginationButton:focus {
+  outline: none;
+  box-shadow: 0 0 0 0.2rem rgba(108, 117, 125, 0.5); /* Gray focus */
+}
+
+.submitButton {
+  background-color: #6c757d; /* Bootstrap secondary */
+  color: white;
+}
+.submitButton:hover:not(:disabled) {
+  background-color: #5a6268; /* Darker secondary */
+}
+.submitButton:disabled {
+  background-color: #ced4da;
+  border-color: #ced4da;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.cancelButton {
+  background-color: #f8f9fa; /* Light */
+  color: #343a40; /* Dark text */
+  border-color: #ced4da; /* Gray border */
+}
+.cancelButton:hover {
+  background-color: #e2e6ea; /* Darker light */
+  border-color: #dae0e5;
+}
+
+/* Table Action Buttons */
+.actionButton.editButton {
+  background-color: #6c757d;
+  color: white;
+}
+.actionButton.editButton:hover {
+  background-color: #5a6268;
+}
+.actionButton.deleteButton {
+  background-color: #dc3545;
+  color: white;
+} /* Danger */
+.actionButton.deleteButton:hover {
+  background-color: #c82333;
+}
+.actionButton.viewButton {
+  background-color: #6c757d;
+  color: white;
+  padding: 0.4rem 0.6rem;
+  font-size: 1.1rem;
+}
+.actionButton.viewButton:hover {
+  background-color: #5a6268;
+}
+
+/* Table */
+.tableResponsiveWrapper {
+  width: 100%;
+  overflow-x: auto; /* Horizontal scroll for table */
+  -webkit-overflow-scrolling: touch; /* Smooth scroll iOS */
+  margin-top: 1rem; /* Space if search bar is above */
+}
+
+.configTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.configTable th,
+.configTable td {
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid #f1f3f5; /* Very light border */
+  vertical-align: middle;
+}
+
+.configTable th {
+  background-color: #f8f9fa; /* Light header */
+  font-weight: 500;
+  color: #495057;
+  white-space: nowrap; /* Prevent header text wrapping */
+  position: sticky; /* Sticky headers */
+  top: 0;
+  z-index: 1; /* Above scrolling content */
+}
+
+.configTable tr:hover {
+  background-color: #f8f9fa; /* Subtle hover */
+}
+
+.actionButtonsCell {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  white-space: nowrap; /* Keep buttons on one line */
+}
+
+/* Loading & Messages */
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 250px;
+  padding: 2rem;
+}
+.tableLoadingOverlay {
+  /* For loading over table content */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  border-radius: 6px;
+}
+.noDataMessage {
+  text-align: center;
+  padding: 2rem;
+  color: #6c757d; /* Secondary text color */
+  font-size: 1rem;
+}
+
+/* Drawer (User Details) */
+.userDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.userDetailsTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.userDetailsTable td {
+  padding: 0.5rem 0.3rem;
+  border-bottom: 1px solid #f1f3f5;
+}
+.userDetailsTable td:first-child {
+  font-weight: 500;
+  color: #495057;
+  width: 130px;
+}
+.userDetailsTable tr:last-child td {
+  border-bottom: none;
+}
+.userActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e9ecef;
+}
+
+/* Status & Copy Icon */
+.statusActive {
+  color: #212529;
+  font-weight: 500;
+}
+.statusInactive {
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.copyableCell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.copyIcon {
+  cursor: pointer;
+  color: #6c757d;
+  transition: color 0.2s;
+  font-size: 0.9em;
+}
+.copyIcon:hover {
+  color: #343a40;
+}
+
+/* Coordinator Button */
+.coord {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2.5rem;
+}
+.cordButton {
+  background-color: #6c757d;
+  color: white;
+  min-width: 220px;
+}
+.cordButton:hover:not(:disabled) {
+  background-color: #5a6268;
+}
+.cordButton:disabled {
+  background-color: #ced4da;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* AntD Drawer Overrides */
+.drawerStyles .ant-drawer-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+}
+.drawerStyles .ant-drawer-title {
+  color: #212529;
+  font-weight: 500;
+}
+.drawerStyles .ant-drawer-body {
+  padding: 1.5rem;
+}
+
+/* Search Input */
+.searchContainer {
+  margin-bottom: 1.5rem;
+  max-width: 450px; /* Constrain search bar width */
+}
+.searchInput .ant-input-prefix {
+  /* AntD Input prefix icon */
+  margin-right: 8px;
+  color: #6c757d !important; /* Softer icon color */
+}
+.searchInput .ant-input {
+  /* AntD Input field */
+  font-size: 0.9rem;
+  border-radius: 4px;
+  padding: 0.6rem 0.8rem;
+  border-color: #ced4da !important;
+}
+.searchInput .ant-input:focus,
+.searchInput .ant-input-focused {
+  border-color: #80bdff !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
+}
+.searchInput .ant-input::placeholder {
+  color: #6c757d; /* Placeholder color */
+}
+
+/* Pagination */
+.paginationContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e9ecef; /* Light separator */
+}
+.paginationButton {
+  background-color: #f8f9fa; /* Light background */
+  color: #343a40; /* Dark text */
+  border: 1px solid #ced4da; /* Gray border */
+}
+.paginationButton:hover:not(:disabled) {
+  background-color: #e2e6ea; /* Darker light */
+  border-color: #dae0e5;
+}
+.paginationButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.paginationInfo {
+  font-size: 0.9rem;
+  color: #495057; /* Standard text color */
+}
+
+/*
+  Note: react-toastify CSS is imported in the JSX.
+  You can customize its appearance further if needed.
+  Default styles for react-toastify are generally quite good.
+*/

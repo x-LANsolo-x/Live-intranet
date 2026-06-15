@@ -1,0 +1,407 @@
+.tableSection {
+  max-width: 1400px;
+  margin: 40px auto 0;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.tableHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 40px;
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tableTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0;
+}
+
+.toggleButton {
+  padding: 10px 20px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toggleButton:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+.tableContainer {
+  padding: 0;
+}
+
+.tableLoading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px;
+  color: #6b7280;
+  font-size: 16px;
+}
+
+.noData {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  color: #9ca3af;
+  text-align: center;
+}
+
+.noDataIcon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th {
+  background: #f8fafc;
+  padding: 20px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 2px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.table td {
+  padding: 20px 16px;
+  border-bottom: 1px solid #f3f4f6;
+  vertical-align: top;
+}
+
+.table tr:hover {
+  background: #f9fafb;
+}
+
+/* Event Details Column */
+.eventDetails {
+  min-width: 300px;
+}
+
+.eventName {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+
+.eventMeta {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.activityType,
+.priority {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.activityType.flagship {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.activityType.monthly {
+  background: #f3e8ff;
+  color: #7c3aed;
+}
+
+.priority.high {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.priority.medium {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.priority.low {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.description {
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 8px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.uploadedOn {
+  color: #9ca3af;
+  font-size: 11px;
+}
+
+/* Schedule Column */
+.scheduleInfo {
+  min-width: 160px;
+}
+
+.dateRange {
+  font-size: 13px;
+  color: #374151;
+  margin-bottom: 4px;
+}
+
+.timeRange {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* Organization Column */
+.orgInfo {
+  min-width: 180px;
+}
+
+.orgName {
+  font-weight: 600;
+  color: #1f2937;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.orgCode {
+  font-size: 11px;
+  color: #6b7280;
+  font-family: monospace;
+  background: #f3f4f6;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+.entityType {
+  font-size: 12px;
+  color: #059669;
+  font-weight: 500;
+}
+
+.department {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* Documents Column */
+.documentsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  min-width: 280px;
+}
+
+.documentItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: #f9fafb;
+  border-radius: 6px;
+  border: 1px solid #f3f4f6;
+}
+
+.docIcon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.docLabel {
+  font-size: 11px;
+  color: #374151;
+  font-weight: 500;
+  flex: 1;
+  min-width: 0;
+}
+
+.docActions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.previewBtn,
+.downloadBtn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.previewBtn {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.previewBtn:hover {
+  background: #bfdbfe;
+  transform: scale(1.1);
+}
+
+.downloadBtn {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.downloadBtn:hover {
+  background: #a7f3d0;
+  transform: scale(1.1);
+}
+
+.notAvailable {
+  font-size: 10px;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+.excelButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.excelButton:hover {
+  background: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.excelIcon {
+  font-size: 18px;
+}
+
+/* Actions Column */
+.actionButtons {
+  display: flex;
+  gap: 8px;
+  min-width: 60px;
+}
+
+.refreshBtn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: #f3f4f6;
+  color: #6b7280;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.refreshBtn:hover {
+  background: #e5e7eb;
+  transform: rotate(180deg);
+}
+
+/* Responsive Design for Table */
+@media (max-width: 1200px) {
+  .tableSection {
+    margin: 40px 10px 0;
+  }
+
+  .tableHeader {
+    padding: 20px 30px;
+  }
+
+  .documentsGrid {
+    grid-template-columns: 1fr;
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .tableHeader {
+    padding: 20px;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .table th,
+  .table td {
+    padding: 12px 8px;
+  }
+
+  .eventDetails {
+    min-width: 250px;
+  }
+
+  .scheduleInfo {
+    min-width: 120px;
+  }
+
+  .orgInfo {
+    min-width: 140px;
+  }
+
+  .documentsGrid {
+    min-width: 160px;
+  }
+
+  .documentItem {
+    padding: 4px 6px;
+  }
+
+  .docLabel {
+    font-size: 10px;
+  }
+}
+.flexbutton {
+  display: flex;
+  gap: 10px;
+}

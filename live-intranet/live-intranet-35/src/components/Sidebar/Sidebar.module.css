@@ -1,0 +1,275 @@
+.mainContainer {
+  display: flex;
+  height: 100vh;
+  position: relative;
+  z-index: 10;
+}
+
+.sidebar {
+  width: 70px;
+  background-color: #f8f9fc;
+  border-right: 1px solid #eaedf3;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  position: sticky;
+  top: 100px;
+  height: calc(100vh - 100px);
+  z-index: 100;
+}
+
+.sidebar.open {
+  width: 260px;
+}
+
+.sidebarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  height: 70px;
+}
+
+.logoWrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoIcon {
+  background: #3315a6;
+  color: white;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.logoText {
+  font-weight: 700;
+  font-size: 18px;
+  color: #111827;
+  white-space: nowrap;
+}
+
+.toggleButton {
+  cursor: pointer;
+  color: #6b7280;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar:not(.open) .sidebarHeader {
+  padding: 20px 0;
+  justify-content: center;
+}
+
+.routesContainer {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.routesContainer::-webkit-scrollbar {
+  width: 4px;
+}
+.routesContainer::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.navLink, .menuItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  color: #4b5563;
+  text-decoration: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navLink:hover, .menuItem:hover {
+  background-color: #f1f5f9;
+  color: #111827;
+}
+
+.activeLink, .menuItem.active {
+  background: #3f51b5;
+  color: white;
+  font-weight: 500;
+}
+
+.activeLink:hover, .menuItem.active:hover {
+  background: #303f9f;
+  color: white;
+}
+
+.iconWrapper {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+}
+
+.linkText {
+  margin-left: 14px;
+  font-size: 14px;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.menuItemContent {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.arrowIcon {
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+.arrowIcon.open {
+  transform: rotate(180deg);
+}
+
+.sidebar:not(.open) .navLink,
+.sidebar:not(.open) .menuItem {
+  justify-content: center;
+}
+
+.subMenu {
+  margin-left: 14px;
+  margin-top: 4px;
+  padding-left: 14px;
+  border-left: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.subMenuItem {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  text-decoration: none;
+  color: #64748b;
+  border-radius: 6px;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.subMenuItem:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.activeSubItem {
+  background-color: #e2e8f0;
+  color: #0f172a;
+  font-weight: 500;
+}
+
+.subMenuIcon {
+  margin-right: 10px;
+  font-size: 14px;
+}
+
+.sidebarFooter {
+  padding: 16px;
+  border-top: 1px solid #eaedf3;
+  margin-top: auto;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f1f5f9;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.userAvatar {
+  background: #0f172a;
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.userDetails {
+  flex: 1;
+  overflow: hidden;
+}
+
+.userName {
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.userRole {
+  font-size: 11px;
+  color: #64748b;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.mainContent {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Mobile specific overrides */
+.mobileMenuWrapper {
+  width: 100%;
+}
+
+.mobileMenuItem, .mobileNavLink {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  color: #334155;
+  text-decoration: none;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.mobileMenuItem:hover, .mobileNavLink:hover {
+  background-color: #f8fafc;
+}
+
+.mobileSubMenu {
+  background-color: #f8fafc;
+}
+
+.mobileSubMenuItem {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px 12px 40px;
+  color: #475569;
+  text-decoration: none;
+  border-bottom: 1px solid #f1f5f9;
+}

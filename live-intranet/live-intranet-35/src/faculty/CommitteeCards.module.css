@@ -1,0 +1,428 @@
+.pageWrapper {
+  background-color: #f8f9fa;
+  padding: 2rem 1rem;
+  min-height: 100vh;
+}
+
+.committeeContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.headerSection {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.committeeHeading {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 0.5rem;
+  position: relative;
+  display: inline-block;
+}
+
+.committeeHeading::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #4a5568, #718096);
+  border-radius: 2px;
+}
+
+.committeeSubheading {
+  font-size: 1.1rem;
+  color: #718096;
+  margin-top: 1.5rem;
+}
+
+.departmentSection {
+  margin-bottom: 4rem;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.departmentHeading {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #2d3748;
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.departmentHeading::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: #718096;
+  border-radius: 2px;
+}
+
+.cardsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+}
+
+.committeeCard {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  height: 100%;
+}
+
+.cardInner {
+  background-color: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  height: 100%;
+  transition: all 0.3s ease;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+}
+
+.committeeCard:hover .cardInner {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.cardTop {
+  position: relative;
+  height: 180px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e7eb 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 1.5rem;
+  flex-shrink: 0;
+}
+
+.profileImageContainer {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 4px solid white;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  z-index: 1;
+  background-color: white;
+  position: relative;
+}
+
+.profileImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.committeeCard:hover .profileImage {
+  transform: scale(1.05);
+}
+
+.roleBadge {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+  max-width: 90%;
+  text-align: center;
+}
+
+.roleBadgeText {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.badgeBlue {
+  background: linear-gradient(90deg, #3182ce, #4299e1);
+}
+
+.badgePurple {
+  background: linear-gradient(90deg, #805ad5, #9f7aea);
+}
+
+.badgeGreen {
+  background: linear-gradient(90deg, #38a169, #48bb78);
+}
+
+.badgeOrange {
+  background: linear-gradient(90deg, #dd6b20, #ed8936);
+}
+
+.badgeGray {
+  background: linear-gradient(90deg, #4a5568, #718096);
+}
+
+.cardContent {
+  padding: 1.5rem 1.25rem 1.25rem;
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.memberName {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-wrap: break-word;
+  hyphens: auto;
+}
+
+.memberDepartment {
+  font-size: 0.9rem;
+  color: #4a5568;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-wrap: break-word;
+}
+
+.registrationName {
+  font-size: 0.8rem;
+  color: #718096;
+  font-style: italic;
+  margin: 0;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-wrap: break-word;
+}
+
+.emailLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4a5568;
+  text-decoration: none;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  background-color: #f7fafc;
+  transition: all 0.3s ease;
+  margin-top: auto;
+  border: 1px solid #e2e8f0;
+  min-height: 40px;
+  gap: 0.5rem;
+}
+
+.emailLink:hover {
+  background-color: #ebf4ff;
+  color: #3182ce;
+  border-color: #bee3f8;
+  transform: translateY(-1px);
+}
+
+.emailIcon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.emailText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  min-height: 300px;
+}
+
+.loadingSpinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(113, 128, 150, 0.2);
+  border-radius: 50%;
+  border-top-color: #4a5568;
+  animation: spin 1s ease-in-out infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.errorContainer {
+  background-color: #fff5f5;
+  color: #e53e3e;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid #e53e3e;
+  margin: 2rem auto;
+  max-width: 600px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .cardsContainer {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .committeeHeading {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .pageWrapper {
+    padding: 1.5rem 0.75rem;
+  }
+
+  .committeeHeading {
+    font-size: 2rem;
+  }
+
+  .departmentHeading {
+    font-size: 1.5rem;
+  }
+
+  .departmentSection {
+    padding: 1.5rem 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .cardsContainer {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .cardTop {
+    height: 160px;
+  }
+
+  .profileImageContainer {
+    width: 90px;
+    height: 90px;
+  }
+}
+
+@media (max-width: 576px) {
+  .pageWrapper {
+    padding: 1rem 0.5rem;
+  }
+
+  .committeeHeading {
+    font-size: 1.8rem;
+  }
+
+  .committeeSubheading {
+    font-size: 1rem;
+  }
+
+  .departmentHeading {
+    font-size: 1.3rem;
+  }
+
+  .cardsContainer {
+    grid-template-columns: 1fr;
+    max-width: 300px;
+    margin: 0 auto;
+    gap: 1rem;
+  }
+
+  .committeeCard {
+    max-width: 100%;
+  }
+
+  .cardContent {
+    padding: 1.25rem 1rem 1rem;
+  }
+
+  .memberName {
+    font-size: 1rem;
+  }
+
+  .memberDepartment {
+    font-size: 0.85rem;
+  }
+
+  .registrationName {
+    font-size: 0.75rem;
+  }
+
+  .emailText {
+    font-size: 0.75rem;
+  }
+
+  .roleBadge {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.8rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .committeeHeading {
+    font-size: 1.6rem;
+  }
+
+  .cardsContainer {
+    max-width: 280px;
+  }
+
+  .cardTop {
+    height: 140px;
+  }
+
+  .profileImageContainer {
+    width: 80px;
+    height: 80px;
+  }
+}

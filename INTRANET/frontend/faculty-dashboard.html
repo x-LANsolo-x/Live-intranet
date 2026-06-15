@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Portal (CFC) | CU Intranet</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Satoshi:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="faculty-theme">
+
+    <!-- Nav Logo -->
+    <div class="nav-logo">
+        <span class="logo-dot"></span> CU CLUBS
+    </div>
+
+    <!-- Top Navbar Pills -->
+    <nav class="nav-container">
+        <a href="#" class="nav-pill nav-link active" data-target="tab-council">
+            <span class="material-symbols-outlined">school</span>
+            Council
+        </a>
+        <a href="#" class="nav-pill nav-link" data-target="tab-gp">
+            <span class="material-symbols-outlined">trending_up</span>
+            GP Course
+        </a>
+        <a href="#" class="nav-pill nav-link" data-target="tab-participation">
+            <span class="material-symbols-outlined">flight_takeoff</span>
+            Outside
+        </a>
+        <a href="#" class="nav-pill nav-link" data-target="tab-activities">
+            <span class="material-symbols-outlined">event</span>
+            Calendar
+        </a>
+        <button id="logoutBtn" class="nav-pill" style="color: red; border: none; cursor: pointer;">
+            <span class="material-symbols-outlined">logout</span>
+            Logout
+        </button>
+    </nav>
+
+    <!-- Dashboard Layout Wrapper -->
+    <div class="dashboard-layout">
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1 id="pageTitle">FACULTY <span class="text-primary" style="color:var(--primary);">DASHBOARD</span></h1>
+                <div class="user-profile">
+                    <div style="text-align: right;">
+                        <div style="font-weight: 700; font-size: 1.25rem; color: var(--black);">Test Faculty</div>
+                        <div style="font-size: 0.8rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.1em;">Co-Curricular Coordinator</div>
+                    </div>
+                    <div class="avatar" style="background: var(--primary); color: var(--white-pure);">F</div>
+                </div>
+            </header>
+
+            <!-- Student Council Tab -->
+            <div id="tab-council" class="tab-pane active">
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <h3>MEMBERS MANAGED</h3>
+                        <div class="value text-primary">124</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>CORE TEAM LIMIT</h3>
+                        <div class="value">15 <span style="font-size:1.5rem; color:var(--gray);">/ 20</span></div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>ENTITY STUDENT COUNCIL</h2>
+                        <div style="display: flex; gap: 1rem;">
+                            <a href="https://docs.google.com/spreadsheets/d/1TylYwnBjlXfno-SrFMt5fkfzl9Du24enN5yPjyD5hPM/edit" target="_blank" class="nav-btn" style="text-decoration: none; border-color: #0F9D58; color: #0F9D58;">Open in Google Sheets</a>
+                            <button class="nav-btn">Download Excel</button>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Sr No</th>
+                                <th>Name</th>
+                                <th>UID</th>
+                                <th>Department</th>
+                                <th>Membership ID</th>
+                                <th>Role</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Alex Johnson</td>
+                                <td>21BCS1234</td>
+                                <td>CSE</td>
+                                <td style="font-family: monospace; letter-spacing: 0;">21BCS1234_CODEX_2026</td>
+                                <td>
+                                    <select class="form-control" style="padding: 0.5rem; width:auto; border-radius: 4px; font-weight: 700; text-transform: uppercase; font-size: 0.8rem;">
+                                        <option>Secretary</option>
+                                        <option>Joint Secretary</option>
+                                        <option selected>Core Team</option>
+                                        <option>Member</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Sarah Connor</td>
+                                <td>21BCS5678</td>
+                                <td>IT</td>
+                                <td style="font-family: monospace; letter-spacing: 0;">21BCS5678_CODEX_2026</td>
+                                <td>
+                                    <select class="form-control" style="padding: 0.5rem; width:auto; border-radius: 4px; font-weight: 700; text-transform: uppercase; font-size: 0.8rem;">
+                                        <option>Secretary</option>
+                                        <option>Joint Secretary</option>
+                                        <option>Core Team</option>
+                                        <option selected>Member</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- GP Course Tab -->
+            <div id="tab-gp" class="tab-pane">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>GP COCURRICULAR ENROLLMENTS</h2>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>UID</th>
+                                <th>Role</th>
+                                <th>Points Progress (Max 100)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>David Miller</td>
+                                <td>22BBA9999</td>
+                                <td>Member</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 1rem;">
+                                        <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                                            <div style="width: 85%; height: 100%; background: var(--primary);"></div>
+                                        </div>
+                                        <span style="font-size:0.9rem; font-family: var(--font-display); font-weight: 700;">85</span>
+                                    </div>
+                                </td>
+                                <td><span class="status pending">In Progress</span></td>
+                            </tr>
+                            <tr>
+                                <td>Emma Watson</td>
+                                <td>20BCA7777</td>
+                                <td>Joint Secretary</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 1rem;">
+                                        <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                                            <div style="width: 100%; height: 100%; background: #00ff64;"></div>
+                                        </div>
+                                        <span style="font-size:0.9rem; font-family: var(--font-display); font-weight: 700;">100</span>
+                                    </div>
+                                </td>
+                                <td><span class="status approved">Eligible (1 Credit)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Outside Participation Tab -->
+            <div id="tab-participation" class="tab-pane">
+                <div class="dashboard-grid">
+                    <div class="table-container">
+                        <h2>PRIOR APPROVAL FOR PARTICIPATION</h2>
+                        <p style="color: var(--gray); margin-bottom: 2rem; font-size: 0.9rem;">Fill this form before students participate in external events to get ADL/IDL funding approval.</p>
+                        
+                        <form onsubmit="event.preventDefault(); alert('Approval Form Submitted');">
+                            <div class="form-group">
+                                <label>COMPETITION NAME</label>
+                                <input type="text" class="form-control" placeholder="e.g. Smart India Hackathon">
+                            </div>
+                            <div class="form-group">
+                                <label>ORGANISER</label>
+                                <input type="text" class="form-control" placeholder="e.g. MoE, Govt of India">
+                            </div>
+                            <div class="form-group">
+                                <label>TEAM LEADER UID</label>
+                                <input type="text" class="form-control" placeholder="Enter Leader UID">
+                            </div>
+                            <button type="submit" class="submit-btn" style="width: 100%; margin-top: 1rem; border-radius: 8px;">Submit & Download PDF</button>
+                        </form>
+                    </div>
+                    
+                    <div class="table-container">
+                        <h2>REIMBURSEMENT REQUESTS</h2>
+                        <p style="color: var(--gray); margin-bottom: 2rem; font-size: 0.9rem;">Process reimbursements for approved participations.</p>
+                        
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Project Name</th>
+                                    <th>Leader</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>AI Healthcare</td>
+                                    <td>Alex Johnson</td>
+                                    <td><button class="nav-btn" style="padding: 0.5rem 1.5rem; font-size: 0.8rem;">Process</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activities Tab -->
+            <div id="tab-activities" class="tab-pane">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>PROPOSED EVENTS CALENDAR</h2>
+                        <a href="https://docs.google.com/spreadsheets/d/1L4YSq9py4dGrD4Y2j--tSdwXrfQkWPPDU1RA4JVrXz8/edit" target="_blank" class="nav-btn" style="text-decoration: none; border-color: #0F9D58; color: #0F9D58;">Open in Google Sheets</a>
+                    </div>
+                    <p style="color: var(--gray); margin-top:-1rem; margin-bottom: 2rem;">Overview of all proposed events across clubs.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Event Name</th>
+                                <th>Proposed Date</th>
+                                <th>Budget Required</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboardEventsTableBody">
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: var(--gray);">Loading live events...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Load the main homepage JS for the cursor -->
+    <script src="main.js"></script>
+    <script src="dashboard.js?v=2"></script>
+</body>
+</html>

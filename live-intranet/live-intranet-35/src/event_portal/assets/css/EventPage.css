@@ -1,0 +1,186 @@
+/* ── Page Loading / Error States ────────────────────────────── */
+:where(.event-portal-root) .page-state-center {
+    min-height: calc(100vh - 68px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+    padding: 40px 24px;
+    background: var(--bg);
+ text-align: left;
+}
+
+:where(.event-portal-root) .page-loading-animation {
+    margin-bottom: 8px;
+}
+
+:where(.event-portal-root) .loading-cusoc-logo {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1;
+    animation: pulse 1.5s ease infinite;
+}
+
+:where(.event-portal-root) .loading-spinner {
+    width: 32px !important;
+    height: 32px !important;
+    border-width: 3px !important;
+}
+
+:where(.event-portal-root) .page-state-text {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 360px;
+    line-height: 1.6;
+}
+
+:where(.event-portal-root) .page-error-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--red-light);
+    color: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+:where(.event-portal-root) .page-error-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* ── Register Section ────────────────────────────────────────── */
+:where(.event-portal-root) .register-section {
+    background: var(--bg);
+}
+
+:where(.event-portal-root) .register-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* ── CTA Card ────────────────────────────────────────────────── */
+:where(.event-portal-root) .register-cta {
+    overflow: hidden;
+    position: relative;
+}
+
+:where(.event-portal-root) .register-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue) 0%, #0d47a1 100%);
+}
+
+:where(.event-portal-root) .cta-inner {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+:where(.event-portal-root) .cta-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--r-lg);
+    background: var(--blue-light);
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+:where(.event-portal-root) .cta-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+:where(.event-portal-root) .cta-desc {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin-bottom: 20px;
+}
+
+:where(.event-portal-root) .cta-btn {
+    width: 100%;
+    font-size: 16px;
+    padding: 14px 28px;
+}
+
+:where(.event-portal-root) .cta-note {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    text-align: center;
+    margin-top: 12px;
+    line-height: 1.8;
+}
+
+/* ── Footer ──────────────────────────────────────────────────── */
+:where(.event-portal-root) .site-footer {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+}
+
+:where(.event-portal-root) .footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding-top: 32px !important;
+    padding-bottom: 32px !important;
+    text-align: center;
+}
+
+:where(.event-portal-root) .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+:where(.event-portal-root) .footer-logo {
+    font-size: 18px;
+    font-weight: 700;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-md);
+    width: auto;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -1px;
+}
+
+:where(.event-portal-root) .footer-copy {
+    font-size: 13px;
+    color: var(--text-tertiary);
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 900px) {
+    :where(.event-portal-root) .register-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    :where(.event-portal-root) .cta-inner {
+        padding: 20px 16px;
+    }
+}

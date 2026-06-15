@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | CU Intranet</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Satoshi:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-theme">
+
+    <!-- Nav Logo -->
+    <div class="nav-logo">
+        <span class="logo-dot"></span> CU CLUBS
+    </div>
+
+    <!-- Top Navbar Pills -->
+    <nav class="nav-container">
+        <a href="#" class="nav-pill nav-link active" data-target="tab-overview">
+            <span class="material-symbols-outlined">dashboard</span>
+            Overview
+        </a>
+        <a href="#" class="nav-pill nav-link" data-target="tab-events">
+            <span class="material-symbols-outlined">event_note</span>
+            Global
+        </a>
+        <a href="#" class="nav-pill nav-link" data-target="tab-clubs">
+            <span class="material-symbols-outlined">account_balance</span>
+            Directory
+        </a>
+        <a href="#" class="nav-pill nav-link" data-target="tab-users">
+            <span class="material-symbols-outlined">manage_accounts</span>
+            Users
+        </a>
+        <a href="#" class="nav-pill nav-link" data-target="tab-proposed-events">
+            <span class="material-symbols-outlined">event</span>
+            Proposed
+        </a>
+        <a href="#" class="nav-pill nav-link" data-target="tab-configuration">
+            <span class="material-symbols-outlined">settings</span>
+            Configuration
+        </a>
+        <a href="#" class="nav-pill nav-link" data-target="tab-entity-details">
+            <span class="material-symbols-outlined">info</span>
+            Entity Details
+        </a>
+        <button id="logoutBtn" class="nav-pill" style="color: red; border: none; cursor: pointer;">
+            <span class="material-symbols-outlined">logout</span>
+            Logout
+        </button>
+    </nav>
+
+    <!-- Dashboard Layout Wrapper -->
+    <div class="dashboard-layout">
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1 id="pageTitle">ADMIN <span class="text-primary" style="color:var(--primary);">PORTAL</span></h1>
+                
+                <div class="header-right">
+                    <div class="search-box">
+                        <span class="material-symbols-outlined search-icon">search</span>
+                        <input type="text" placeholder="Search data..." />
+                    </div>
+                    <div class="bell-icon">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </div>
+
+                    <div class="user-profile">
+                        <div style="text-align: right;">
+                            <div style="font-weight: 700; font-size: 1.25rem; color: var(--black);">Administrator</div>
+                            <div style="font-size: 0.8rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.1em;">System Admin</div>
+                        </div>
+                        <div class="avatar" style="background: var(--primary); color: var(--white-pure);">A</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Overview Tab -->
+            <div id="tab-overview" class="tab-pane active">
+                <!-- Top Stat Cards -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <div class="stat-label">TOTAL USERS</div>
+                            <div class="stat-value" id="statUsers">365</div>
+                            <div class="stat-sub">
+                                <span class="positive">↗ +12%</span> from last month
+                            </div>
+                        </div>
+                        <div class="stat-icon icon-users">
+                            <span class="material-symbols-outlined">group</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <div class="stat-label">ACTIVE EVENTS</div>
+                            <div class="stat-value" id="statPendingEvents">12</div>
+                            <div class="stat-sub">
+                                🕒 Next event in 2 days
+                            </div>
+                        </div>
+                        <div class="stat-icon icon-events">
+                            <span class="material-symbols-outlined">event</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <div class="stat-label">TOTAL ENTITIES</div>
+                            <div class="stat-value" id="statClubs">175</div>
+                            <div class="stat-sub">
+                                <span class="negative">! 2 require attention</span>
+                            </div>
+                        </div>
+                        <div class="stat-icon icon-entities">
+                            <span class="material-symbols-outlined">account_balance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts & Notifications Grid -->
+                <div class="main-grid">
+                    <!-- Left Column for Charts -->
+                    <div class="left-column">
+                        <!-- Department Events Chart (Placeholder) -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <div>
+                                    <h3>Department-wise Events</h3>
+                                    <p class="chart-subtitle">Performance comparison across core departments</p>
+                                </div>
+                                <div class="toggle-group">
+                                    <button class="toggle-btn active">Monthly</button>
+                                    <button class="toggle-btn">Weekly</button>
+                                </div>
+                            </div>
+                            <div class="chart-placeholder">
+                                <span>[Bar Chart Placeholder]</span>
+                            </div>
+                            <div class="chart-legend">
+                                <div class="legend-item"><div class="legend-dot" style="background-color: #311b92;"></div> Proposed Events</div>
+                                <div class="legend-item"><div class="legend-dot" style="background-color: #00796b;"></div> Completed Events</div>
+                            </div>
+                        </div>
+
+                        <!-- Flagship Events Analysis (Placeholder) -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Flagship Events Analysis</h3>
+                                <a href="#" class="view-report-link">View Detailed Report →</a>
+                            </div>
+                            <div class="chart-placeholder">
+                                <span>[Column Chart Placeholder]</span>
+                            </div>
+                            <div class="chart-legend chart-legend-left">
+                                <div class="legend-item"><div class="legend-dot" style="background-color: #ff9800;"></div> Flagship</div>
+                                <div class="legend-item"><div class="legend-dot" style="background-color: #3f51b5;"></div> Regular</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column for Notifications -->
+                    <div class="right-column">
+                        <div class="notifications-card">
+                            <div class="notif-header">
+                                <h3>Recent Notifications</h3>
+                                <span class="new-badge">4 NEW</span>
+                            </div>
+                            <div class="notif-list">
+                                <div class="notif-item">
+                                    <div class="notif-icon notif-blue"><span class="material-symbols-outlined">description</span></div>
+                                    <div class="notif-content">
+                                        <div class="notif-title-row"><span class="notif-title">New Event Request</span><span class="notif-time">2h ago</span></div>
+                                        <div class="notif-desc">CSE department requested approval for Tech Symposium.</div>
+                                    </div>
+                                </div>
+                                <div class="notif-item">
+                                    <div class="notif-icon notif-green"><span class="material-symbols-outlined">event_available</span></div>
+                                    <div class="notif-content">
+                                        <div class="notif-title-row"><span class="notif-title">Event Approved</span><span class="notif-time">5h ago</span></div>
+                                        <div class="notif-desc">Annual Cultural Fest has been approved by admin.</div>
+                                    </div>
+                                </div>
+                                <div class="notif-item">
+                                    <div class="notif-icon notif-purple"><span class="material-symbols-outlined">group_add</span></div>
+                                    <div class="notif-content">
+                                        <div class="notif-title-row"><span class="notif-title">New Member Registration</span><span class="notif-time">1d ago</span></div>
+                                        <div class="notif-desc">10 new members registered for Photography Club.</div>
+                                    </div>
+                                </div>
+                                <div class="notif-item">
+                                    <div class="notif-icon notif-red"><span class="material-symbols-outlined">notification_important</span></div>
+                                    <div class="notif-content">
+                                        <div class="notif-title-row"><span class="notif-title">Upcoming Deadline</span><span class="notif-time">1d ago</span></div>
+                                        <div class="notif-desc">Registration for Hackathon closes in 24 hours.</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="#" class="view-all-link">View All Activity</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Insights Row -->
+                <div class="bottom-row">
+                    <div class="insights-banner">
+                        <div class="insights-content">
+                            <h3>Smart Management Insights</h3>
+                            <p>Our AI engine has detected a 15% efficiency boost in the CSE department's event scheduling this quarter.</p>
+                            <button class="insights-btn nav-btn">Explore Insights</button>
+                        </div>
+                    </div>
+                    <div class="add-widget-card">
+                        <div class="add-icon">+</div>
+                        <div>Add Custom Widget</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Events Tab -->
+            <div id="tab-events" class="tab-pane">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>ALL GLOBAL EVENTS</h2>
+                        <a href="https://docs.google.com/spreadsheets/d/1xcO6FLizc9TGLd2_ZckxTuInqrAPKyNQkjtJV8E-rpU/edit" target="_blank" class="nav-btn" style="text-decoration: none; border-color: #0F9D58; color: #0F9D58;">Open in Google Sheets</a>
+                        <button class="nav-btn">Export Events</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Club/Dept</th>
+                                <th>Event Name</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminEventsTableBody">
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: var(--gray);">Loading global events...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Club Directory Tab -->
+            <div id="tab-clubs" class="tab-pane">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>CLUB DIRECTORY</h2>
+                        <a href="https://docs.google.com/spreadsheets/d/1TylYwnBjlXfno-SrFMt5fkfzl9Du24enN5yPjyD5hPM/edit" target="_blank" class="nav-btn" style="text-decoration: none; border-color: #0F9D58; color: #0F9D58;">Open in Google Sheets</a>
+                        <button class="nav-btn">+ Add New Club</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Club Name</th>
+                                <th>Domain</th>
+                                <th>Secretary</th>
+                                <th>Faculty Coordinator</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminClubsTableBody">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: var(--gray);">Loading clubs...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- User Management Tab -->
+            <div id="tab-users" class="tab-pane">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>SYSTEM USERS</h2>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Domain/Club</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUsersTableBody">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: var(--gray);">Loading users...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Proposed Events Tab -->
+            <div id="tab-proposed-events" class="tab-pane">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>PROPOSED EVENTS (SHEET)</h2>
+                        <button id="openProposedEventModalBtn" class="nav-btn">+ Add Event</button>
+                    </div>
+                    <div>
+                        <table style="width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th>Cluster</th>
+                                    <th>Institute</th>
+                                    <th>Department</th>
+                                    <th>Entity Name</th>
+                                    <th>Event Name</th>
+                                    <th>Proposed Date</th>
+                                    <th>Type</th>
+                                    <th>Venue</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="proposedEventsTableBody">
+                                <tr>
+                                    <td colspan="9" style="text-align: center; color: var(--gray);">Loading proposed events...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Entity Details Tab -->
+            <div id="tab-entity-details" class="tab-pane">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>CLUB / ENTITY DETAILS</h2>
+                        <a href="https://docs.google.com/spreadsheets/d/1aeAQIUELg4gr-fiGDA1xInxz_HDtdW4FrB464ESK8y8/edit" target="_blank" class="nav-btn" style="text-decoration: none; border-color: #0F9D58; color: #0F9D58;" id="entityDetailsSheetBtn">Open in Google Sheets</a>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Entity Number</th>
+                                <th>Name</th>
+                                <th>Faculty Details</th>
+                                <th>Secretary Details</th>
+                                <th>Jt Secretary Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="entityDetailsTableBody">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: var(--gray);">Loading entity details...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Configuration Tab -->
+            <div id="tab-configuration" class="tab-pane">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>SYSTEM CONFIGURATION</h2>
+                        <button class="nav-btn">Save Settings</button>
+                    </div>
+                    <div style="padding: 4rem 2rem; color: var(--gray); text-align: center;">
+                        <span class="material-symbols-outlined" style="font-size: 4rem; margin-bottom: 1.5rem; opacity: 0.5;">settings</span>
+                        <p style="font-size: 1.1rem;">Configuration panel modules will be loaded here.</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Add Proposed Event Modal -->
+    <div id="addProposedEventModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; overflow-y: auto;">
+        <div class="modal-content" style="background: var(--surface); margin: 5% auto; padding: 2rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); width: 80%; max-width: 800px; color: var(--white-pure);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -0.02em;">Add Proposed Event</h2>
+                <button id="closeProposedEventModal" class="nav-btn" style="border-color: rgba(255,255,255,0.2);">Close</button>
+            </div>
+            
+            <form id="addProposedEventForm" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label>Sr NO</label>
+                    <input type="text" name="srNo" required class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Cluster</label>
+                    <select name="cluster" class="form-input">
+                        <option value="">Select Cluster</option>
+                        <option value="ENGINEERING AND TECHNOLOGY">ENGINEERING AND TECHNOLOGY</option>
+                        <option value="MANAGEMENT AND UILS">MANAGEMENT AND UILS</option>
+                        <option value="BASIC AND APPLIED SCIENCES">BASIC AND APPLIED SCIENCES</option>
+                        <option value="HEALTH AND ALLIED SCIENCES">HEALTH AND ALLIED SCIENCES</option>
+                        <option value="LIBERAL ARTS AND HUMANITIES">LIBERAL ARTS AND HUMANITIES</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Institute</label>
+                    <input type="text" name="institute" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Department</label>
+                    <input type="text" name="department" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Entity Type</label>
+                    <input type="text" name="entityType" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Entity Name</label>
+                    <input type="text" name="entityName" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Event Name</label>
+                    <input type="text" name="eventName" required class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Proposed Date</label>
+                    <input type="text" name="proposedDate" placeholder="e.g. 5.9.2026 or 8/7/2026" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Level of Event /Activity</label>
+                    <select name="levelOfEvent" class="form-input">
+                        <option value="">Select Level</option>
+                        <option value="Core">Core</option>
+                        <option value="Central">Central</option>
+                        <option value="Departmental">Departmental</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Type of event /Activity</label>
+                    <select name="typeOfEvent" class="form-input">
+                        <option value="">Select Type</option>
+                        <option value="Department Competition">Department Competition</option>
+                        <option value="Workshop/Bootcamp">Workshop/Bootcamp</option>
+                        <option value="Expert talk /Conclave/Guest Talk">Expert talk /Conclave/Guest Talk</option>
+                        <option value="Research & IPR Activity">Research & IPR Activity</option>
+                        <option value="Celebration Days">Celebration Days</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Guest Name</label>
+                    <input type="text" name="guestName" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Affiliation</label>
+                    <input type="text" name="affiliation" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Venue</label>
+                    <input type="text" name="venue" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Budget Used</label>
+                    <input type="text" name="budgetUsed" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Participants</label>
+                    <input type="text" name="participants" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Recieved on</label>
+                    <input type="text" name="receivedOn" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Collected by</label>
+                    <input type="text" name="collectedBy" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Outcome of Event/Activity</label>
+                    <input type="text" name="outcome" class="form-input">
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>Description</label>
+                    <textarea name="description" rows="3" class="form-input"></textarea>
+                </div>
+                
+                <div style="grid-column: span 2; display: flex; justify-content: flex-end; margin-top: 1rem;">
+                    <button type="submit" class="nav-btn" style="background: var(--white-pure); color: var(--background); border: none;">Add to Sheet</button>
+                </div>
+            </form>
+        </div>
+        </div>
+    </div>
+
+    <!-- Edit Proposed Event Modal -->
+    <div id="editProposedEventModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; overflow-y: auto;">
+        <div class="modal-content" style="background: var(--surface); margin: 5% auto; padding: 2rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); width: 80%; max-width: 800px; color: var(--white-pure);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -0.02em;">Edit Proposed Event</h2>
+                <button id="closeEditEventModal" class="nav-btn" style="border-color: rgba(255,255,255,0.2);">Close</button>
+            </div>
+            
+            <form id="editProposedEventForm" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <input type="hidden" name="rowIndex" id="editRowIndex">
+                <div class="form-group">
+                    <label>Sr NO</label>
+                    <input type="text" name="srNo" id="editSrNo" required class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Cluster</label>
+                    <select name="cluster" id="editCluster" class="form-input">
+                        <option value="">Select Cluster</option>
+                        <option value="ENGINEERING AND TECHNOLOGY">ENGINEERING AND TECHNOLOGY</option>
+                        <option value="MANAGEMENT AND UILS">MANAGEMENT AND UILS</option>
+                        <option value="BASIC AND APPLIED SCIENCES">BASIC AND APPLIED SCIENCES</option>
+                        <option value="HEALTH AND ALLIED SCIENCES">HEALTH AND ALLIED SCIENCES</option>
+                        <option value="LIBERAL ARTS AND HUMANITIES">LIBERAL ARTS AND HUMANITIES</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Institute</label>
+                    <input type="text" name="institute" id="editInstitute" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Department</label>
+                    <input type="text" name="department" id="editDepartment" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Entity Type</label>
+                    <input type="text" name="entityType" id="editEntityType" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Entity Name</label>
+                    <input type="text" name="entityName" id="editEntityName" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Event Name</label>
+                    <input type="text" name="eventName" id="editEventName" required class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Proposed Date</label>
+                    <input type="text" name="proposedDate" id="editProposedDate" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Level of Event /Activity</label>
+                    <select name="levelOfEvent" id="editLevelOfEvent" class="form-input">
+                        <option value="">Select Level</option>
+                        <option value="Core">Core</option>
+                        <option value="Central">Central</option>
+                        <option value="Departmental">Departmental</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Type of event /Activity</label>
+                    <select name="typeOfEvent" id="editTypeOfEvent" class="form-input">
+                        <option value="">Select Type</option>
+                        <option value="Department Competition">Department Competition</option>
+                        <option value="Workshop/Bootcamp">Workshop/Bootcamp</option>
+                        <option value="Expert talk /Conclave/Guest Talk">Expert talk /Conclave/Guest Talk</option>
+                        <option value="Research & IPR Activity">Research & IPR Activity</option>
+                        <option value="Celebration Days">Celebration Days</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Guest Name</label>
+                    <input type="text" name="guestName" id="editGuestName" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Affiliation</label>
+                    <input type="text" name="affiliation" id="editAffiliation" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Venue</label>
+                    <input type="text" name="venue" id="editVenue" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Budget Used</label>
+                    <input type="text" name="budgetUsed" id="editBudgetUsed" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Participants</label>
+                    <input type="text" name="participants" id="editParticipants" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Recieved on</label>
+                    <input type="text" name="receivedOn" id="editReceivedOn" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Collected by</label>
+                    <input type="text" name="collectedBy" id="editCollectedBy" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Outcome of Event/Activity</label>
+                    <input type="text" name="outcome" id="editOutcome" class="form-input">
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>Description</label>
+                    <textarea name="description" id="editDescription" rows="3" class="form-input"></textarea>
+                </div>
+                
+                <div style="grid-column: span 2; display: flex; justify-content: flex-end; margin-top: 1rem;">
+                    <button type="submit" class="nav-btn" style="background: var(--white-pure); color: var(--background); border: none;">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Proposed Event Modal -->
+    <div id="viewProposedEventModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; overflow-y: auto;">
+        <div class="modal-content" style="background: var(--surface); margin: 5% auto; padding: 2rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); width: 80%; max-width: 800px; color: var(--white-pure);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -0.02em;">Event Details</h2>
+                <button id="closeViewEventModal" class="nav-btn" style="border-color: rgba(255,255,255,0.2);">Close</button>
+            </div>
+            
+            <div id="viewEventDetailsContent" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <!-- Content will be populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
